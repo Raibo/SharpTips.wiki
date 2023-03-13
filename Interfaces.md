@@ -30,7 +30,8 @@ See more detailed info about what can and cannot be in an interface at [MSDN pag
 ## Implementing an interface
 To implement an interface in a type (class or struct), you need the following: 
 1. Mark the type as implementing the interface
-2. Implement all the members defined in the interface in your type. (Either explicitly or implicitly)
+2. Implement all the members defined in the interface in your type. (Either explicitly or implicitly)  
+if an interface member is implemented explicitly, then it will not be accessible from the type itself, only when casted to the interface
 
 Here is an example of an interface and a class that implements it:
 ```c#

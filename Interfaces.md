@@ -1,5 +1,5 @@
 # What is interface
-An `interface` defines a contract. Any `class` or `struct` that implements that contract must provide an implementation of the members defined in the `interface`.
+An interface defines a contract. Any `class` or `struct` that implements that contract must provide an implementation of the members defined in the interface.
 
 Unless an interface has a default implementation for a member.  
 Then, a type can implement this interface without providing any implementation for this member.  
@@ -48,5 +48,101 @@ public class ImplementingClass : IValueSupplier
 
     // GetDoubleValue has default implementation in IValueSupplier, so it might or might not be implemented here. 
     // If it would be implemented here, this ImplementingClass implementation would be used, not the default one.
+}
+```
+
+## Using an interface
+In order to use an interface, you first need an instance if a type that implements it.
+You cannot create an instance if an interface itself.
+
+You can declare variables, fields, collections and generic types using an interface.
+
+If you have variable of an interface type, you can call whatever is defined in the interface, but nothing outside that. (Even if something is defined in the type itself)
+
+Here is an example of a typical interface usage:
+```c#
+var circle = new Circle { Radius = 3 };
+var square = new Square { Length = 2 };
+var line = new Line { Length = 3 };
+
+var circleAsShape = (I2dShapeWithBoth)circle;
+Console.WriteLine(circleAsShape.Area);
+Console.WriteLine(circleAsShape.Perimeter);
+
+// Console.WriteLine(circleAsShape.Radius); // this would result in a compilation error, since I2dShapeWithBoth does not define Radius
+
+// var lineAsShapeBoth = (I2dShapeWithArea)line; // this would result in a runtime error, since Line cannot be converted to I2dShapeWithArea
+// var lineAsShapeArea = (I2dShapeWithBoth)line; // this would result in a runtime error, since Line cannot be converted to I2dShapeWithBoth
+
+
+var shapesAreaList = new List<I2dShapeWithArea>()
+{
+    circle,
+    square,
+    // line, // this would result in a compilation error, since Line does not implement I2dShapeWithArea
+}; 
+
+var shapesPerimeterList = new List<I2dShapeWithPerimeter>()
+{
+    circle,
+    square,
+    line,
+};
+
+var shapesBothList = new List<I2dShapeWithBoth>()
+{
+    new Circle { Radius = 3 },
+    new Square { Length = 2 },
+    // rectangle, // this would result in a compilation error, since Line does not implement I2dShapeWithBoth
+};
+
+foreach (var item in shapesAreaList)
+    Console.WriteLine(item.Area); // We have access to Area property, but not to Perimeter
+
+foreach (var item in shapesPerimeterList)
+    Console.WriteLine(item.Perimeter); // We have access to Perimeter property, but not to Area
+
+foreach (var item in shapesBothList)
+{
+    Console.WriteLine(item.Area); // We have access to both fields at the same time
+    Console.WriteLine(item.Perimeter);
+}
+
+public interface I2dShapeWithArea
+{
+    double Area { get; }
+}
+public interface I2dShapeWithPerimeter
+{
+    double Perimeter { get; }
+}
+
+// I2dShapeWithBoth interface implements I2dShapeWithArea and I2dShapeWithPerimeter.
+// Therefore, if a class implements I2dShapeWithBoth,
+// it implements I2dShapeWithArea and I2dShapeWithPerimeter too.
+public interface I2dShapeWithBoth : I2dShapeWithArea, I2dShapeWithPerimeter
+{ }
+
+public class Circle : I2dShapeWithBoth 
+{
+    public double Radius;
+
+    public double Area => Math.PI * Radius * Radius;
+    public double Perimeter => 2 * Math.PI * Radius;
+}
+
+public class Square : I2dShapeWithBoth
+{
+    public double Length;
+
+    public double Area => Length * Length;
+    public double Perimeter => 4 * Length;
+}
+
+public class Line : I2dShapeWithPerimeter
+{
+    public double Length;
+
+    public double Perimeter => Length;
 }
 ```

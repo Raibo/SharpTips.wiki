@@ -83,9 +83,12 @@ Note that it is not recommended to do so for the following reasons:
 
 Example of changing boxed value's fields using `Interface`:
 ```c#
-IChangeFields o = new ChangeFieldsStruct { A = 1, B = 2 };
+object o = new ChangeFieldsStruct { A = 1, B = 2 };
+IChangeFields changeableObject = (IChangeFields) o;
+
 Console.WriteLine(o.ToString()); // 1, 2
-o.Change(11, 12);
+
+changeableObject.Change(11, 12);
 Console.WriteLine(o.ToString()); // 11, 12
 
 public struct ChangeFieldsStruct : IChangeFields

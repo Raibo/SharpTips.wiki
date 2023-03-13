@@ -69,17 +69,17 @@ var circleAsShape = (I2dShapeWithBoth)circle;
 Console.WriteLine(circleAsShape.Area);
 Console.WriteLine(circleAsShape.Perimeter);
 
-// Console.WriteLine(circleAsShape.Radius); // this would result in a compilation error, since I2dShapeWithBoth does not define Radius
+// Console.WriteLine(circleAsShape.Radius); // compilation error, since I2dShapeWithBoth does not define Radius
 
-// var lineAsShapeBoth = (I2dShapeWithArea)line; // this would result in a runtime error, since Line cannot be converted to I2dShapeWithArea
-// var lineAsShapeArea = (I2dShapeWithBoth)line; // this would result in a runtime error, since Line cannot be converted to I2dShapeWithBoth
+// var lineAsShapeBoth = (I2dShapeWithArea)line; // runtime error, since Line cannot be converted to I2dShapeWithArea
+// var lineAsShapeArea = (I2dShapeWithBoth)line; // runtime error, since Line cannot be converted to I2dShapeWithBoth
 
 
 var shapesAreaList = new List<I2dShapeWithArea>()
 {
     circle,
     square,
-    // line, // this would result in a compilation error, since Line does not implement I2dShapeWithArea
+    // line, // compilation error, since Line does not implement I2dShapeWithArea
 }; 
 
 var shapesPerimeterList = new List<I2dShapeWithPerimeter>()
@@ -93,7 +93,7 @@ var shapesBothList = new List<I2dShapeWithBoth>()
 {
     new Circle { Radius = 3 },
     new Square { Length = 2 },
-    // rectangle, // this would result in a compilation error, since Line does not implement I2dShapeWithBoth
+    // rectangle, // compilation error, since Line does not implement I2dShapeWithBoth
 };
 
 foreach (var item in shapesAreaList)

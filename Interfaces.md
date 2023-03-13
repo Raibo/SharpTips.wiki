@@ -5,7 +5,7 @@ Unless an interface has a default implementation for a member.
 Then, a type can implement this interface without providing any implementation for this member.  
 However, this is not common to code like that.
 
-# Why we need interfaces
+# Why do we need interfaces
 The benefits are the following:
 
 1. Abstraction: Interfaces allow developers to create an abstraction over the implementation details of a class.  

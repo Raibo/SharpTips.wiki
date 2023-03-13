@@ -93,7 +93,7 @@ var shapesBothList = new List<I2dShapeWithBoth>()
 {
     new Circle { Radius = 3 },
     new Square { Length = 2 },
-    // rectangle, // compilation error, since Line does not implement I2dShapeWithBoth
+    // line, // compilation error, since Line does not implement I2dShapeWithBoth
 };
 
 foreach (var item in shapesAreaList)
@@ -112,6 +112,7 @@ public interface I2dShapeWithArea
 {
     double Area { get; }
 }
+
 public interface I2dShapeWithPerimeter
 {
     double Perimeter { get; }

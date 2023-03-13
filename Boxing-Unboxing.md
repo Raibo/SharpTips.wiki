@@ -32,8 +32,8 @@ int b = (int) o; // explicitly unboxed
 
 Obvious situations when boxing happens:
 * assigning a ValueType instance to an `object` type variable.
+* assigning a ValueType instance to an `Interface` type variable or otherwise casting to an `Interface`.
 * passing a ValueType instance as a parameter when the type of the parameter is `object`.
-* casting a ValueType instance to an Interface.
 * adding a ValueType instance to a collection that stores instances of 'object'.
 
 Not obvious situations when boxing happens:
@@ -41,3 +41,67 @@ Not obvious situations when boxing happens:
 
 Note that calling a method that is defined in 'object' but also **is overridden** in a ValueType **does not cause boxing** to happen.
 
+More examples:
+```c#
+int a = 5;
+SomeMethod(a); // implicitly boxed
+
+void SomeMethod(object o)
+{
+    // inside the method's scope only boxed object is available
+}
+```
+```c#
+MyVal v = new MyVal();
+var type = v.GetType(); // boxed, and also GetType is not virtual, so you cannot override it. There is no way to call GetType without boxing.
+
+var str = v.ToString(); // not boxed, because ToString is overridden
+var hashCode = v.GetHashCode(); // boxed, because GetHashCode is not overridden
+
+struct MyVal
+{
+    public override string ToString() =>
+        "MyVal";
+}
+```
+
+# Change of field values of a boxed value
+In C#, boxed values are readonly.  
+This means that you cannot directly change neither the value itself, nor values of it's fields when it is boxed.
+
+If you try to change the whole value, then it will result in another boxing, so the new value will be put in a new object, not the old one.  
+If you try to change one of the value's fields, you will notice that 'object' does not know of any fields of a ValueType it wraps, so you don't have the access to the fields.
+
+However, there is an indirect way to change field's values inside a boxed object, using 'Interface'.
+
+Note that it is not recommended to do so for the following reasons:
+* ValueTypes are intended to be readonly in the first place, so modifying their fields is not something you normally do.
+* Doing so using 'Interface' lead to not obvious behavior, misunderstanding of what the code actually do, errors that can be difficult to debug.
+
+Example of changing boxed value's fields using `Interface`:
+```c#
+IChangeFields o = new ChangeFieldsStruct { A = 1, B = 2 };
+Console.WriteLine(o.ToString()); // 1, 2
+o.Change(11, 12);
+Console.WriteLine(o.ToString()); // 11, 12
+
+public struct ChangeFieldsStruct : IChangeFields
+{
+    public int A;
+    public int B;
+
+    public void Change(int a, int b)
+    {
+        A = a;
+        B = b;
+    }
+
+    public override string ToString() =>
+        $"{A}, {B}";
+}
+
+public interface IChangeFields
+{
+    void Change(int a, int b);
+}
+```

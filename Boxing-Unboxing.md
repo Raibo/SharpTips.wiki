@@ -53,7 +53,10 @@ void SomeMethod(object o)
 ```
 ```c#
 MyVal v = new MyVal();
-var type = v.GetType(); // boxed, and also GetType is not virtual, so you cannot override it. There is no way to call GetType without boxing.
+
+// boxed, and also GetType is not virtual, so you cannot override it.
+// There is no way to call GetType without boxing.
+var type = v.GetType();
 
 var str = v.ToString(); // not boxed, because ToString is overridden
 var hashCode = v.GetHashCode(); // boxed, because GetHashCode is not overridden

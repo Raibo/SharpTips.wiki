@@ -17,7 +17,12 @@ Also, this sometimes allow a team to work somewhat in parallel it they manage to
 3. Testability: Interfaces make it easier to write unit tests by providing a clear separation between the interface and the implementation. This allows tests to be written against the interface, rather than the implementation, which makes it easier to write tests that are independent of the implementation details.
 
 ## Usage
-The typical usage of interfaces is when you have a number of types, which might differ a lot, have different purposes and not similar to each other whatsoever, but still having some limited bit of same functionality, and you need to process them or interact with them using that functionality in a uniform way, despite them being that different.
+1. The typical usage of interfaces is when you have a number of types, which might differ a lot, have different purposes and not similar to each other whatsoever, but still having some limited bit of same functionality, and you need to process them or interact with them using that functionality in a uniform way, despite them being that different.
+
+2. Interfaces are also used for Dependency Injection pattern implementation and unit testing.  
+If so, it would be common that interface have all the members listed that an implementing type has, and often there are not many types that implement this interface.  
+In this case, an interface is also used as a layer of abstraction, but instead of for limited functionality, for all of it.  
+An instance of a type then might be constructed using test-fuxture implementations of interfaces that the constructor takes in, so that the type could be reliably tested for cases when its dependencies return specific values determined by the test case.
 
 A few examples might be the following interfaces:  
 `IDisposable`: ability to dispose (take actions to tide up when you no longer need an object) instances regardless of what specific type they are.  

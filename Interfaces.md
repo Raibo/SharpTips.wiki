@@ -6,7 +6,7 @@ Then, a type can implement this interface without providing any implementation f
 However, this is not common to code like that.
 
 # Why do we need interfaces
-The benefits are the following:
+## Benefits
 
 1. Abstraction: Interfaces allow developers to create an abstraction over the implementation details of a class.  
 This helps to simplify code and create a clear separation between the interface and the implementation.  
@@ -15,6 +15,14 @@ Also, this sometimes allow a team to work somewhat in parallel it they manage to
 2. Polymorphism: Interfaces support polymorphism, which allows objects of different classes to be used interchangeably. This is particularly useful in scenarios where multiple objects need to be treated uniformly.
 
 3. Testability: Interfaces make it easier to write unit tests by providing a clear separation between the interface and the implementation. This allows tests to be written against the interface, rather than the implementation, which makes it easier to write tests that are independent of the implementation details.
+
+## Usage
+The typical usage of interfaces is when you have a number of types, which might differ a lot, have different purposes and not similar to each other whatsoever, but still having some limited bit of same functionality, and you need to process them or interact with them using that functionality in a uniform way, despite them being that different.
+
+A few examples might be the following interfaces:  
+`IDisposable`: ability to dispose (take actions to tide up when you no longer need an object) instances regardless of what specific type they are.  
+`IEnumerator<T>`: ability to get objects one by one, regardless of where are they coming from, collection or calculated on demand.  
+`IEnumerable<T>`: ability to get enumerator. This also indicates that the type can be enumerated, so you can use `foreach` cycles and `System.Linq` extensions with it.
 
 # More details
 ## Defining an interface

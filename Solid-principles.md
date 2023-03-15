@@ -12,6 +12,21 @@ I like this example because it is very simple and I indeed had this situation in
 ## Open-Closed Principle (OCP)  
 The OCP states that software entities (classes, modules, functions, etc.) should be open for extension but closed for modification. This means that you should be able to add new functionality to a system without changing the existing code.
 
+Meyer's info on this principle:
+* A module will be said to be open if it is still available for extension. For example, it should be possible to add fields to the data structures it contains, or new elements to the set of functions it performs.
+* A module will be said to be closed if [it] is available for use by other modules. This assumes that the module has been given a well-defined, stable description (the interface in the sense of information hiding).
+
+_I view this one to be about making classes modular, flexible, reusable, useful in different ways.  
+Think of your classes like they are different parts of a children's building kit. Each doing their job but also able to fit together in various ways to create different designs._
+
+_A few thoughts about how to achieve this:  
+Write your classes in such a way that hey can be reused and extended without the need to rewrite them.  
+Divide the responsibilities (SRP helps here), so that you have one class doing only one job.  
+Have your classes to do their job unbiased, so their logic could be useful in many places and for many purposes.  
+Create your classes to be extendable. You might want to bring key points of your implementation into separate methods, even if they stay private. (So you could make them protected or even public later if needed)._
+
+_Reusability and Modularity Principle_
+
 ## Liskov Substitution Principle (LSP)  
 The LSP states that any object of a superclass should be able to be replaced by an object of its subclass without affecting the correctness of the program. In other words, a subclass should be able to be used in place of its parent class.
 
@@ -25,6 +40,7 @@ To have access to that differently implemented members from the base class, whil
 
 _In C# you can derive an abstract class from a normal class, so no worries there. You can derive abstract classes every time you have a branch in behavior in your inheritance tree._
 
+_Proper Inheritance Principle_
 
 ## Interface Segregation Principle (ISP)  
 The ISP states that no code should be forced to depend on methods it does not use.  
@@ -44,3 +60,5 @@ This is indeed helpful, but then one should keep in mind exactly this, so the pr
 _Also there might hypothetically be a situation where you could rebind one classes with another classes in your DI container for a given interface.  
 But I, again personally, have never encountered such situations or the need to make like so.  
 So, for this particular argument, you don't typically have a whole programming principle for some rare situation._
+
+_Unit Tests Principle_

@@ -23,7 +23,7 @@ _A few thoughts about how to achieve this:
 Write your classes in such a way that hey can be reused and extended without the need to rewrite them.  
 Divide the responsibilities (SRP helps here), so that you have one class doing only one job.  
 Have your classes to do their job unbiased, so their logic could be useful in many places and for many purposes.  
-Create your classes to be extendable. You might want to bring key points of your implementation into separate methods, even if they stay private. (So you could make them protected or even public later if needed. Maybe even virtual)._
+Create your classes to be extendable. You might want to bring key points of your implementation into separate methods, even if they stay private. (So you could make them protected, public, virtual later if needed)._
 
 _Reusability and Modularity Principle_
 

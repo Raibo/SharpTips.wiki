@@ -19,7 +19,12 @@ _I view this one like that:
 When you create a subclass, it should extend the functionality of the base class, not change it.  
 If you need changed functionality, then you instead derive 2 classes (or more) from a base class, each doing the job differently.  
 And the base class itself contains only implementation that is common for the derived classes.  
-To have access to that differently implemented members from the base class, while not implementing them there, you use `abstract` keyword._
+To have access to that differently implemented members from the base class, while not implementing them there, you use `abstract` keyword.  _
+
+![image](https://user-images.githubusercontent.com/8547320/225286081-be923297-700a-4e73-90da-382bf1a3cbf2.png)
+
+_In C# you can derive an abstract class from a normal class, so no worries there. You can derive abstract classes every time you have a branch in behavior in your inheritance tree._
+
 
 ## Interface Segregation Principle (ISP)  
 The ISP states that no code should be forced to depend on methods it does not use.  

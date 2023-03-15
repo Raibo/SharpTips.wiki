@@ -26,6 +26,8 @@ The ISP states that no code should be forced to depend on methods it does not us
 So large interfaces should be split into smaller and more specific ones so that clients will only have to know about the methods that are of interest to them.  
 Such shrunken interfaces are also called role interfaces.
 
+_For example, if you have an interface with 2 methods, and it happens so that one of them could be useful without the other, then maybe you should have two interfaces instead._
+
 ## Dependency Inversion Principle (DIP)  
 The DIP states that high-level modules should not depend on low-level modules. Instead, both should depend on abstractions. This means that classes should depend on abstractions (interfaces) rather than concrete implementations.  
 

@@ -17,7 +17,7 @@ The LSP states that any object of a superclass should be able to be replaced by 
 
 _I view this one like that:  
 When you create a subclass, it should extend the functionality of the base class, not change it.  
-If you need changed functionality, then you instead derive 2 classes from a base class, one doing this way and the other doing that way.  
+If you need changed functionality, then you instead derive 2 classes (or more) from a base class, each doing the job differently.  
 And the base class itself contains only implementation that is common for both derived classes.  
 To have access to that differently implemented members from the base class, while not implementing them there, you use `abstract` keyword._
 
